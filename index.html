@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="birthdayy/BROOK.jpeg" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Love</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="mySong" src="Malare Ninne Ringtone.mp3" preload="auto"></audio>
+    
+    <header class="navbar">
+        <div class="logo">💖 For My Love</div>
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#">Memories</a>
+            <a href="#">Gallery</a>
+            <a href="#">Our Story</a>
+            <a href="#">Letters</a>
+            <button class="surprise-btn" onclick="showSurprise()">Surprise 🎁</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay">
+            <p class="sub-title">✨ HAPPY BIRTHDAY 🎂</p>
+            <h1>Happy Birthday <br><span class="cursive">To My Love</span></h1>
+            <p class="tagline">I'm so lucky to have you in my life. 💖</p>
+            <div class="cta-buttons">
+                <button class="btn-secondary" onclick="togglePlay()">▶ Play Our Song</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <h2>Our Beautiful Memories</h2>
+        
+        <div class="filters">
+            <span class="active">All</span>
+            <span>Us</span>
+            <span>Special Moments</span>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="grid-item tall" style="background-image: url('DOMINO.jpeg');"></div>
+            <div class="grid-item tall" style="background-image: url('AVATAR.jpeg');"></div>
+            <div class="grid-item wide" style="background-image: url('mall.jpeg');"></div>
+            <div class="grid-item tall" style="background-image: url('domiflowers.jpeg');"></div>
+            <div class="grid-item tall" style="background-image: url('race.jpeg');"></div>
+            <div class="grid-item wide" style="background-image: url('toppp.jpeg');"></div>
+            <div class="grid-item normal" style="background-image: url('avat.jpeg');"></div>
+            <div class="grid-item normal" style="background-image: url('domi.jpeg');"></div>
+            <div class="grid-item wide" style="background-image: url('icee.jpeg');"></div>
+        </div>
+    </section>
+
+    <footer class="footer-quote">
+        <div class="quote-container">
+            <span class="quote-icon">“</span>
+            <p class="quote-text">You Are Not just My Teacher,<br>You Are My first Love , Best Friend , Mentor , Soulmate.</p>
+            <p class="cursive-love">I Love You</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Section with High-End Surprise Visual Effects -->
+    <script>
+        var mySong = document.getElementById("mySong");
+        var btn = document.querySelector(".btn-secondary");
+
+        // 1. Play/Pause Music function logic
+        function togglePlay() {
+            if (mySong.paused) {
+                mySong.play();
+                btn.innerHTML = "⏸ Pause Our Song";
+            } else {
+                mySong.pause();
+                btn.innerHTML = "▶ Play Our Song";
+            }
+        }
+
+        // 2. Ultimate Surprise Magic Logic
+        function showSurprise() {
+            const mainStaticImage = 'schoolpic.jpeg'; 
+            const surpriseImages = ['DOMINO.jpeg', 'mall.jpeg', 'domiflowers.jpeg', 'race.jpeg', 'toppp.jpeg', 'avat.jpeg', 'domi.jpeg', 'icee.jpeg'];
+            
+            // Clear old static center image
+            const oldStatic = document.querySelector('.static-surprise-center');
+            if (oldStatic) oldStatic.remove();
+
+            // 🌟 Smooth Zoom-In Center Photo
+            const staticImg = document.createElement('img');
+            staticImg.src = mainStaticImage;
+            staticImg.className = 'static-surprise-center';
+            document.body.appendChild(staticImg);
+            
+            setTimeout(() => {
+                staticImg.style.opacity = '0';
+                setTimeout(() => staticImg.remove(), 1000);
+            }, 5000);
+
+            // Check if device is mobile for safe boundary positions
+            const isMobile = window.innerWidth <= 768;
+
+            // 🌟 Magic Effect 1: Floating Images with Smooth Cascading Delay
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const img = document.createElement('img');
+                    img.src = surpriseImages[Math.floor(Math.random() * surpriseImages.length)];
+                    img.className = 'floating-surprise';
+                    
+                    // Safe Responsive random placement logic based on device screen metrics
+                    if (isMobile) {
+                        img.style.left = Math.random() * 60 + 10 + '%';
+                        img.style.top = Math.random() * 55 + 20 + '%';
+                    } else {
+                        img.style.left = Math.random() * 75 + 10 + '%';
+                        img.style.top = Math.random() * 70 + 15 + '%';
+                    }
+                    
+                    // Add random custom tilt/rotation angle dynamically
+                    const randomRotation = Math.random() * 30 - 15; 
+                    img.style.transform = `rotate(${randomRotation}deg)`;
+                    
+                    document.body.appendChild(img);
+                    setTimeout(() => img.remove(), 3000);
+                }, i * 200);
+            }
+
+            // 🌟 Magic Effect 2: Romantic Heart & Star Confetti Particles
+            const particles = ['💖', '✨', '🌸', '💝', '⭐'];
+            const totalParticles = isMobile ? 25 : 40; // Reduced cluster workload on mobile view ports
+            
+            for (let j = 0; j < totalParticles; j++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'magic-particle';
+                    particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                    
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.top = '-5vh';
+                    particle.style.fontSize = isMobile ? (Math.random() * 15 + 12 + 'px') : (Math.random() * 20 + 15 + 'px');
+                    
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 4000);
+                }, j * 60);
+            }
+        }
+    </script>
+</body>
+</html>
